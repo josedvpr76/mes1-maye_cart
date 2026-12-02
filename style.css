@@ -1,0 +1,278 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(126, 58, 190, 0.5), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(72, 22, 122, 0.65), transparent 55%),
+        #3b1163;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #f6ecff;
+}
+
+/* ---------- Tulipanes de fondo ---------- */
+.tulipanes {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.tulip {
+    position: absolute;
+    width: clamp(72px, 14vw, 165px);
+    height: auto;
+    opacity: 0.34;
+    transform-origin: bottom center;
+    animation: vaiven 9s ease-in-out infinite alternate;
+    filter: drop-shadow(0 10px 22px rgba(15, 2, 28, 0.5));
+}
+
+.tulip:nth-child(1) {
+    left: -2%;
+    bottom: -8%;
+    width: clamp(90px, 20vw, 210px);
+    opacity: 0.42;
+    animation-delay: 0s;
+}
+
+.tulip:nth-child(2) {
+    left: 16%;
+    bottom: -14%;
+    width: clamp(70px, 13vw, 150px);
+    opacity: 0.3;
+    transform: rotate(-8deg);
+    animation-delay: -2s;
+}
+
+.tulip:nth-child(3) {
+    right: -1%;
+    bottom: -6%;
+    width: clamp(95px, 21vw, 220px);
+    opacity: 0.4;
+    animation-delay: -4s;
+}
+
+.tulip:nth-child(4) {
+    right: 18%;
+    bottom: -16%;
+    width: clamp(64px, 12vw, 135px);
+    opacity: 0.26;
+    transform: rotate(9deg);
+    animation-delay: -1s;
+}
+
+.tulip:nth-child(5) {
+    left: 2%;
+    top: -6%;
+    width: clamp(70px, 13vw, 150px);
+    opacity: 0.24;
+    transform: rotate(12deg);
+    animation-delay: -3s;
+}
+
+.tulip:nth-child(6) {
+    right: 4%;
+    top: -9%;
+    width: clamp(80px, 15vw, 175px);
+    opacity: 0.28;
+    transform: rotate(-14deg);
+    animation-delay: -5s;
+}
+
+@keyframes vaiven {
+    from {
+        transform: rotate(-3deg) translateY(0);
+    }
+    to {
+        transform: rotate(3deg) translateY(-8px);
+    }
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+    position: relative;
+    z-index: 1;
+    width: min(640px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.carta {
+    width: 100%;
+    background: rgba(79, 28, 128, 0.94);
+    border: 1px solid #7b3fbb;
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 18px 40px rgba(24, 5, 44, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffd9f3;
+}
+
+.fecha {
+    margin: 0 0 20px;
+    font-size: 13px;
+    color: #d6bcf2;
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+.firma {
+    margin: 22px 0 0;
+    text-align: right;
+    color: #ffd9f3;
+}
+
+/* ---------- Corazón azul + enlace ---------- */
+.boton-corazon {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px 12px 18px;
+    border-radius: 999px;
+    border: 2px solid #4aa3ff;
+    background: rgba(21, 44, 96, 0.75);
+    color: #eaf4ff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: 0 0 0 0 rgba(74, 163, 255, 0.55), 0 12px 26px rgba(10, 20, 48, 0.5);
+    animation: latido 2.4s ease-in-out infinite;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-corazon:hover,
+.boton-corazon:focus-visible {
+    transform: translateY(-2px);
+    border-color: #8cc6ff;
+    background: rgba(30, 62, 132, 0.9);
+    outline: none;
+}
+
+.boton-corazon:active {
+    transform: scale(0.97);
+}
+
+.corazon {
+    width: 34px;
+    height: 31px;
+    flex: none;
+    animation: latido 1.4s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    18% {
+        transform: scale(1.09);
+    }
+    36% {
+        transform: scale(0.98);
+    }
+    54% {
+        transform: scale(1.05);
+    }
+}
+
+/* Rebote al presionar el corazón (lo activa script.js) */
+.boton-corazon.presionado .corazon {
+    animation: rebote-corazon 0.6s ease-out;
+}
+
+@keyframes rebote-corazon {
+    0% {
+        transform: scale(1);
+    }
+    30% {
+        transform: scale(1.45);
+    }
+    60% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+    .tulip:nth-child(2),
+    .tulip:nth-child(4) {
+        display: none;
+    }
+
+    .tulip {
+        opacity: 0.22;
+    }
+
+    .contenido {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 18px 14px 24px;
+        align-items: flex-start;
+    }
+
+    .carta {
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .boton-corazon {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+
+    .tulip {
+        opacity: 0.18;
+        width: clamp(60px, 26vw, 100px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tulip,
+    .corazon,
+    .boton-corazon {
+        animation: none;
+    }
+}
